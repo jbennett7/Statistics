@@ -11,9 +11,47 @@ output:
     toc_depth: '3'
 ---
 
-```{r echo=F, message=F}
-load("../../data/binom_sum.Rdata")
-load("../../data/normal_area.Rdata")
+```{r setup, echo=F, message=F}
+binom_sum <- function(size, prob, lb, ub, col  = 4, lwd = 1, ...){
+  x <- 0:size
+
+  if (missing(lb)) {
+    lb <- min(x)
+  }
+  if (missing(ub)) {
+    ub <- max(x)
+  }
+
+  plot(dbinom(x, size = size, prob = prob), type = 'h', lwd = lwd, ...)
+
+  if (lb == min(x) & ub == max(x)) {
+    color <- col
+  } else {
+    color <- rep(1, length(x))
+    color[(lb + 1):ub ] <- col
+  }
+
+  lines(dbinom(x, size = size, prob = prob), type = 'h',
+        col = color, lwd = lwd, ...)
+}
+
+normal_area <- function(mean = 0, sd = 1, lb, ub, acolor = "lightgray", ...){
+  x <- seq(mean - 3 * sd, mean + 3 * sd, length = 100)
+
+  if (missing(lb)) {
+    lb <- min(x)
+  }
+  if (missing(ub)) {
+    ub <- max(x)
+  }
+
+  x2 <- seq(lb, ub, length = 100)
+  plot(x, dnorm(x, mean, sd), type = "n", ylab = "")
+
+  y <- dnorm(x2, mean, sd)
+  polygon(c(lb, x2, ub), c(0, y, 0), col = acolor)
+  lines(x, dnorm(x, mean, sd), type = "l", ...)
+}
 ```
 
 # The binomial distribution
@@ -25,74 +63,57 @@ load("../../data/normal_area.Rdata")
 Evaluate the following:
 
 (a) $5! = `r factorial(5)`$
-
 (b) $\frac{6!}{2!4!} = `r factorial(6)/(factorial(2)*factorial(4))`$
-
 (c) $\binom{8}{3} = `r choose(8, 3)`$
-
 (d) $\binom{7}{5} = `r choose(7, 5)`$
-
 (e) $\binom{4}{4} = `r choose(4, 4)`$
-
 (f) $\binom{4}{0} = `r choose(4, 0)`$
 
 __Solution__
 
-(a) $5! = 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120$
-
-(b) $\frac{6!}{2!4!} = \frac{6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1}{(2 \cdot 1)(4 \cdot 3 \cdot 2 \cdot 1)} = \frac{6 \cdot 5}{2 \cdot 1} = 15$
-
-(c) $\binom{8}{3} = \frac{8!}{3!(8 - 3)!} = \frac{8!}{3!5!} = 56$
-
-(d) $\binom{7}{5} = \frac{7!}{5!(7 - 5)!} = \frac{7!}{5!2!} = 21$
-
-(e) $\binom{4}{4} = \frac{4!}{4!0!} = 1$ since $0! = 1$ by definition
-
-(f) $\binom{4}{0} = \frac{4!}{0!4!} = 1$
-
-__Solution in R__
-
-In R we can use the `factorial` and `choose` functions to calculate the values.
-
-```{r}
-cat(" (a) ", factorial(5), "\n",
-    "(b) ", factorial(6)/(factorial(2)*factorial(4)), "\n",
-    "(c) ", choose(8, 3), "\n",
-    "(d) ", choose(7, 5), "\n",
-    "(e) ", choose(4, 4), "\n",
-    "(f) ", choose(4, 0), "\n")
-```
+(a) $5! = 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = `r factorial(5)`$
+(b) $\frac{6!}{2!4!} = \frac{6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1}{(2 \cdot
+    1)(4 \cdot 3 \cdot 2 \cdot 1)} = \frac{6 \cdot 5}{2 \cdot 1} = 
+    `r factorial(6) / (factorial(2) * factorial(4))`$
+(c) $\binom{8}{3} = \frac{8!}{3!(8 - 3)!} = \frac{8!}{3!5!} = `r choose(8, 3)`$
+(d) $\binom{7}{5} = \frac{7!}{5!(7 - 5)!} = \frac{7!}{5!2!} = `r choose(7, 5)`$
+(e) $\binom{4}{4} = \frac{4!}{4!0!} = `r choose(4, 4)`$ since $0! = 1$ by
+    definition
+(f) $\binom{4}{0} = \frac{4!}{0!4!} = `r choose(4, 0)`$
 
 ## Finding the binomial probability based on criteria
 
 #### 7.2
 
-Suppose that $15\%$ of the population is left-handed. Find the probability that in group of 50 individuals there will be (a) at most 10 left-handers, (b) at least 5 left-handers, (c) between 3 and 6 left-handers inclusive, and (d) exactly 5 left-handers.
+Suppose that $15\%$ of the population is left-handed. Find the probability that
+in group of 50 individuals there will be (a) at most 10 left-handers, (b) at
+least 5 left-handers, (c) between 3 and 6 left-handers inclusive, and (d)
+exactly 5 left-handers.
 
 __Solution in R__
 
-In R you would usually use the cumulative distribution function, `pbinom` to calculate the cumulative probabilities, such as less than, at least, more than, or x and more. However, you can sum up all the values using the probability function `dbinom` as well, as shown in (a). By default, the `pbinom` function calculates the cumulative probability from the left side of the value, or `lower.tail`. This works when calculating cumulative probabilities lower than or equal to. However, you can set `lower.tail = FALSE` to calculate from the right side of the value. This equates to calculating the cumulative probabilities of greater than or equal to. You can also calculate grater than or equal to as `1 - pbionom(...)` as well. This is all shown below:
+In R you would usually use the cumulative distribution function, `pbinom` to
+calculate the cumulative probabilities, such as less than, at least, more than,
+or x and more. However, you can sum up all the values using the probability
+function `dbinom` as well, as shown in (a). By default, the `pbinom` function
+calculates the cumulative probability from the left side of the value, or
+`lower.tail`. This works when calculating cumulative probabilities lower than or
+equal to. However, you can set `lower.tail = FALSE` to calculate from the right
+side of the value. This equates to calculating the cumulative probabilities of
+greater than or equal to. You can also calculate grater than or equal to as `1 -
+pbionom(...)` as well. This is all shown below:
 
-```{r fig.height=8, fig.width=8}
-cat(" (a) at most 10 left handers: using the cummulative distribution function",
-            pbinom(10, 50, .15), "\n",
-    "    an equivalent using the probability function: ",
-            sum(dbinom(0:10, 50, .15)), ".\n\n",
-    "(b) at least 5 left-handers: cumulative distributuion function",
-            1 - pbinom(4, 50, .15), "\n",
-    "    an equivalent using the lower.tail option ",
-            pbinom(4, 50, .15, lower.tail=FALSE), "\n\n",
-    "(c) between 3 and 6 left-handers inclusive: ",
-            pbinom(6, 50, .15) - pbinom(3, 50, .15), "\n",
-    "    using the probability function: ",
-            sum(dbinom(4:6, 50, .15)), "\n\n",
-    "(d) exactly 5 left-handers: ",
-            dbinom(5, 50, .15), "\n\n")
-```
+(a) At most 10 left handers $P\{X \le 10\} = `r pbinom(10, 50, .15)`$
+(b) At least 5 left-handers $P\{X \ge 5\} = 1 - P\{X \le 4\} = `r 1-pbinom(4,
+    50, .15)`$ since $X \ge 5$ and $X \le 4$ are complementary events.
+(c) Between 3 and 6 left-handers inclusive $P\{3 \le X \le 6\} = P\{X \le 6\} -
+    P\{X \le 2\} = `r pbinom(6, 50, .15) - pbinom(2, 50, .15)`$.
+(d) Exactly 5 left-handers $P\{X = 5\} = `r dbinom(5, 50, .15)`$.
 
-The text defines the `binom_sum` function in _The `pbinom` function_ section of the text.
+The following is a visualization of the four outcomes. The text defines the
+`binom_sum` function in _The `pbinom` function_ section of the text.
 
-```{r}
+```{r problem 7.2, echo=F}
 par(mfrow=c(2,2), mar=c(4,4,1,1), cex.main=1.5)
 binom_sum(size = 50, prob = .15, ub = 10, lwd = 2,
           ylab = "P(X = x)", xlab = "10 or less left-handers")
@@ -108,23 +129,37 @@ binom_sum(size = 50, prob = .15, ub = 5, lb = 4, lwd = 2,
 
 #### 7.3
 
-Find the probability that in five tosses of a fair die a 3 appears (a) at no time, (b) once, (c) twice, (d) three times, (e) four times, (f) five times.
+Find the probability that in five tosses of a fair die a 3 appears (a) at no
+time, (b) once, (c) twice, (d) three times, (e) four times, (f) five times.
 
 __Solution__
 
-The probability of 3 in a single toss $= p = \frac{1}{6}$, and the probability of no 3 in a single toss $= q = 1 - p = \frac{5}{6}$, thus:
+The probability of 3 in a single toss $= p = \frac{1}{6}$, and the probability
+of no 3 in a single toss $= q = 1 - p = \frac{5}{6}$, thus:
 
-(a) $\mathrm{Pr}\{3\ \text{occurs zero times}\} = \binom{5}{0} \left(\frac{1}{6}\right)^0 \left(\frac{5}{6}\right)^5 = (1)(1) \left(\frac{5}{6}\right)^5 = \frac{3125}{7776}$
+(a) $\mathrm{Pr}\{3\ \text{occurs zero times}\} = \binom{5}{0}
+    \left(\frac{1}{6}\right)^0 \left(\frac{5}{6}\right)^5 = (1)(1)
+    \left(\frac{5}{6}\right)^5 = \frac{3125}{7776}$
 
-(b) $\mathrm{Pr}\{3\ \text{occurs one time}\} = \binom{5}{1} \left(\frac{1}{6}\right)^1 \left(\frac{5}{6}\right)^4 = (5) \left(\frac{1}{6}\right) \left(\frac{5}{6}\right)^4 = \frac{3125}{7776}$
+(b) $\mathrm{Pr}\{3\ \text{occurs one time}\} = \binom{5}{1}
+    \left(\frac{1}{6}\right)^1 \left(\frac{5}{6}\right)^4 = (5)
+    \left(\frac{1}{6}\right) \left(\frac{5}{6}\right)^4 = \frac{3125}{7776}$
 
-(c) $\mathrm{Pr}\{3\ \text{occurs two times}\} = \binom{5}{2} \left(\frac{1}{6}\right)^2 \left(\frac{5}{6}\right)^3 = (10) \left(\frac{1}{36}\right) \left(\frac{125}{216}\right) = \frac{625}{3888}$
+(c) $\mathrm{Pr}\{3\ \text{occurs two times}\} = \binom{5}{2}
+    \left(\frac{1}{6}\right)^2 \left(\frac{5}{6}\right)^3 = (10)
+    \left(\frac{1}{36}\right) \left(\frac{125}{216}\right) = \frac{625}{3888}$
 
-(d) $\mathrm{Pr}\{3\ \text{occurs three times}\} = \binom{5}{3} \left(\frac{1}{6}\right)^3 \left(\frac{5}{6}\right)^2 = (10) \left(\frac{1}{216}\right) \left(\frac{25}{36}\right) = \frac{125}{3888}$
+(d) $\mathrm{Pr}\{3\ \text{occurs three times}\} = \binom{5}{3}
+    \left(\frac{1}{6}\right)^3 \left(\frac{5}{6}\right)^2 = (10)
+    \left(\frac{1}{216}\right) \left(\frac{25}{36}\right) = \frac{125}{3888}$
 
-(e) $\mathrm{Pr}\{3\ \text{occurs four times}\} = \binom{5}{4} \left(\frac{1}{6}\right)^4 \left(\frac{5}{6}\right)^1 = (5) \left(\frac{1}{1296}\right) \left(\frac{5}{6}\right) = \frac{25}{7776}$
+(e) $\mathrm{Pr}\{3\ \text{occurs four times}\} = \binom{5}{4}
+    \left(\frac{1}{6}\right)^4 \left(\frac{5}{6}\right)^1 = (5)
+    \left(\frac{1}{1296}\right) \left(\frac{5}{6}\right) = \frac{25}{7776}$
 
-(f) $\mathrm{Pr}\{3\ \text{occurs five times}\} = \binom{5}{5} \left(\frac{1}{6}\right)^5 \left(\frac{5}{6}\right)^0 = (1) \left(\frac{1}{7776}\right)(1) = \frac{1}{7776}$
+(f) $\mathrm{Pr}\{3\ \text{occurs five times}\} = \binom{5}{5}
+    \left(\frac{1}{6}\right)^5 \left(\frac{5}{6}\right)^0 = (1)
+    \left(\frac{1}{7776}\right)(1) = \frac{1}{7776}$
 
 Note that these probabilities represent the terms in the binomial expansion
 
@@ -160,16 +195,21 @@ __Solution__
 
 $$
 \begin{aligned}
-\text{(a)}\ \ (q + p)^4 & = q^4 + \binom{4}{1}q^3p + \binom{4}{2}q^2p^2 + \binom{4}{3}qp^3 + p^4 \\ \\
-                        & = q^4 + 4q^3p + 6q^2p^2 + 4qp^3 + p^4 \\
-\\ \\
-\text{(b)}\ \ (q + p)^6 & = q^6 + \binom{6}{1}q^5p + \binom{6}{2}q^4p^2 + \binom{6}{3}q^3p^3 + 
-\binom{6}{4}q^2p^4 + \binom{6}{5}qp^5 + p^6 \\ \\
-                        & = q^6 + 6q^5p + 15q^4p^2 + 20q^3p^3 + 15q^2p^4 + 6qp^5 + p^6
+\text{(a)}\ \ (q + p)^4 & = q^4 + \binom{4}{1}q^3p + \binom{4}{2}q^2p^2 +
+        \binom{4}{3}qp^3 + p^4\\\\
+    & = q^4 + 4q^3p + 6q^2p^2 + 4qp^3 + p^4\\\\\\
+\text{(b)} \quad (q + p)^6 & = q^6 + \binom{6}{1}q^5p + \binom{6}{2}q^4p^2 +
+        \binom{6}{3}q^3p^3 + \binom{6}{4}q^2p^4 + \binom{6}{5}qp^5 + p^6\\\\
+    & = q^6 + 6q^5p + 15q^4p^2 + 20q^3p^3 + 15q^2p^4 + 6qp^5 + p^6
 \end{aligned}
 $$
 
-The coefficients 1, 4, 6, 4, 1 and 1, 6, 15, 20, 15, 6, 1 are called the _binomial coefficients_ corresponding to $N=4$ and $N=6$, respectively. By writing these coefficients for $N=0,1,2,3,\ldots$, as shown in the following array, we obtain an arrangement called _Pascal's triangle_. Note that the first and last numbers in each row are $1$ and that any other number can be obtained by adding the two numbers to the right and left of it in the preceding row.
+The coefficients 1, 4, 6, 4, 1 and 1, 6, 15, 20, 15, 6, 1 are called the
+_binomial coefficients_ corresponding to $N=4$ and $N=6$, respectively. By
+writing these coefficients for $N=0,1,2,3,\ldots$, as shown in the following
+array, we obtain an arrangement called _Pascal's triangle_. Note that the first
+and last numbers in each row are $1$ and that any other number can be obtained
+by adding the two numbers to the right and left of it in the preceding row.
 
 $$
 \begin{aligned}
@@ -189,7 +229,9 @@ $$
 
 #### 7.5
 
-Find the probability that in a family of 4 children there will be (a) at least 1 boy and (b) at least 1 boy and 1 girl. Assume that the probability of a male birth is $\frac{1}{2}$.
+Find the probability that in a family of 4 children there will be (a) at least 1
+boy and (b) at least 1 boy and 1 girl. Assume that the probability of a male
+birth is $\frac{1}{2}$.
 
 __Solution__
 
@@ -197,26 +239,31 @@ __Solution__
 
 $$
 \begin{aligned}
-\mathrm{Pr}\{1\ \text{boy}\} = \binom{4}{1} \left(\frac{1}{2}\right)^1 \left(\frac{1}{2}\right)^3 = \frac{1}{4} & \ \ \ & \ \ \ &
-\mathrm{Pr}\{3\ \text{boys}\} = \binom{4}{3} \left(\frac{1}{2}\right)^3 \left(\frac{1}{2}\right) = \frac{1}{4} \\ \\
-\mathrm{Pr}\{2\ \text{boys}\} = \binom{4}{2} \left(\frac{1}{2}\right)^2 \left(\frac{1}{2}\right)^2 = \frac{3}{8} & \ \ \ & \ \ \ &
-\mathrm{Pr}\{4\ \text{boys}\} = \binom{4}{4} \left(\frac{1}{2}\right)^4 \left(\frac{1}{2}\right)^0 = \frac{1}{4}
+\mathrm{Pr}\{1\ \text{boy}\} = \binom{4}{1} \left(\frac{1}{2}\right)^1
+    \left(\frac{1}{2}\right)^3 = \frac{1}{4} & \quad & \quad &
+\mathrm{Pr}\{3\ \text{boys}\} = \binom{4}{3} \left(\frac{1}{2}\right)^3
+    \left(\frac{1}{2}\right) = \frac{1}{4}\\\\
+\mathrm{Pr}\{2\ \text{boys}\} = \binom{4}{2} \left(\frac{1}{2}\right)^2
+    \left(\frac{1}{2}\right)^2 = \frac{3}{8} & \quad & \quad &
+\mathrm{Pr}\{4\ \text{boys}\} = \binom{4}{4} \left(\frac{1}{2}\right)^4
+    \left(\frac{1}{2}\right)^0 = \frac{1}{4}
 \end{aligned}
 $$
 
 Thus
 
 $$
-\mathrm{Pr}\{\text{at least 1 boy}\} = \mathrm{Pr}\{\text{1 boy}\} + \mathrm{Pr}\{\text{2 boys}\} +
-\mathrm{Pr}\{\text{3 boys}\} + \mathrm{Pr}\{\text{4 boys}\} \\
+\mathrm{Pr}\{\text{at least 1 boy}\} = \mathrm{Pr}\{\text{1 boy}\} +
+    \mathrm{Pr}\{\text{2 boys}\} + \mathrm{Pr}\{\text{3 boys}\} +
+    \mathrm{Pr}\{\text{4 boys}\}\\
 = \frac{1}{4} + \frac{3}{8} + \frac{1}{4} + \frac{1}{16} = \frac{15}{16}
 $$
 
 __Another method__
 
 $$
-\mathrm{Pr}\{\text{at least 1 boy}\} = 1 - \mathrm{Pr}\{\text{no boy}\} = 1 - \left(\frac{1}{2}\right)^4
-= 1 - \frac{1}{16} = \frac{15}{16}
+\mathrm{Pr}\{\text{at least 1 boy}\} = 1 - \mathrm{Pr}\{\text{no boy}\} =
+    1 - \left(\frac{1}{2}\right)^4 = 1 - \frac{1}{16} = \frac{15}{16}
 $$
 
 (b)
@@ -239,9 +286,11 @@ cat(" (a) At least 1 boy: ",
 
 #### 7.6
 
-Out of 2000 families with 4 children each, how many would you expect to have (a) at least 1 boy, (b) 2 boys, (c) 1 or 2 girls, and (d) no girls? Refer to Problem 7.5(a).
+Out of 2000 families with 4 children each, how many would you expect to have (a)
+at least 1 boy, (b) 2 boys, (c) 1 or 2 girls, and (d) no girls? Refer to Problem
+7.5(a).
 
-```{r}
+```{r problem 7.6}
 cat(" (a) Expected number of families with at least 1 boy: ",
         2000*(1 - pbinom(0, 4, .5)), "\n",
     "(b) Expected number of families with 2 boys: ",
@@ -256,9 +305,11 @@ cat(" (a) Expected number of families with at least 1 boy: ",
 
 #### 7.7
 
-If $20\%$ of the bolts produced by a machine are defective, determine the probability that, out of 4 bolts chosen at random, (a) 1, (b) 0, and (c) at most 2 bolts will be defective.
+If $20\%$ of the bolts produced by a machine are defective, determine the
+probability that, out of 4 bolts chosen at random, (a) 1, (b) 0, and (c) at most
+2 bolts will be defective.
 
-```{r}
+```{r problem 7.7}
 cat(" (a) Out of 4 bolts chosen at random 1 is defective: ",
         dbinom(1, 4, .2), "\n",
     "(b) 0 are defective: ",
@@ -271,7 +322,7 @@ cat(" (a) Out of 4 bolts chosen at random 1 is defective: ",
 
 The probability that an entering student will graduate is $0.4$. Determine the probability that out of 5 students, (a) none will graduate, (b) 1 will graduate, (c) at least 1 will graduate, (d) all will graduate.
 
-```{r}
+```{r problem 7.8}
 cat(" (a) Out of 5 students none will gradulate: ", dbinom(0, 5, .4), "\n",
     "(b) 1 will graduate: ", dbinom(1, 5, .4), "\n",
     "(c) at least 1 will graduate: ", 1 - pbinom(0, 5, .4), "\n",
@@ -295,7 +346,7 @@ To answer this question it is a good idea to list out the ways a 9 can be the ou
 
 According to the table above there are 4 out of 36 ways for 9 to be the outcome. The probability of 9 then is $\frac{4}{36} = \frac{1}{9} = `r 4/36`$. The probability of 9 not being the outcome is $\frac{36-4}{36} = \frac{8}{9}$.
 
-```{r}
+```{r problem 7.9}
 cat(" (a) 9 twice: ", dbinom(2, 6, 1/9), "\n",
     "(b) at least twice: ", pbinom(4, 6, 8/9))
 ```
@@ -303,6 +354,35 @@ cat(" (a) 9 twice: ", dbinom(2, 6, 1/9), "\n",
 #### 7.10
 
 Evaluate (a) $\sum^N_{X=0} Xp(X)$ and (b) $\sum^N_{X=0}X^2p(X)$, where $p(X) = \binom{N}{X}p^Xq^{N-X}$.
+
+(a) Evaluating $\sum_{X=0}^{N} X, p(X)$ for the Binomial Distribution.
+    __Goal:__ Show that $E[X] = Np$.
+
+__Step 1:__ Drop the zero term
+
+$$\sum_{X=0}^{N} X \binom{N}{X} p^X q ^{N-X} = \sum_{X=1}^{N} X \binom{N}{X} p^X q^{N-X}$$
+
+__Step 2:__ Use the factorial identity $X\binom{N}{X} = N\binom{N-1}{X-1}$:
+
+$$X\binom{N}{X} = X \cdot \frac{N!}{X!,(N-X)!} = \frac{N!}{(X-1)!,(N-X)!} = N \cdot \frac{(N-1)!}{(X-1)!,(N-X)!} = N\binom{N-1}{X-1}$$
+
+Substituting:
+
+$$= \sum_{X=1}^{N} N\binom{N-1}{X-1} p^X q^{N-X}$$
+
+__Step 3:__ Factor out $Np$
+
+$$= Np \sum_{X=1}^{N} \binom{N-1}{X-1} p^{X-1} q^{(N-1)-(X-1)}$$
+
+__Step 4:__ Re-index with $Y = X - 1$
+
+$$= Np \sum_{Y=0}^{N-1} \binom{N-1}{Y} p^{Y} q^{(N-1)-Y}$$
+
+__Step 5:__ Apply the Binomial Theorem
+
+$$= Np \cdot (p+q)^{N-1} = Np \cdot 1 = \boxed{Np}$$
+
+---
 
 (a) Since $q + p = 1$,
 

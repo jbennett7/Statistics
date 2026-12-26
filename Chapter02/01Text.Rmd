@@ -1,11 +1,13 @@
 ---
 title: 'Chapter 2: Frequency Distributions'
 subtitle: 'Text'
-header-includes: \usepackage{amsmath}
 output:
   pdf_document:
     toc: true
     toc_depth: '3'
+    includes:
+      in_headers:
+        ../preamble.tex
 ---
 
 ```{r setup, message=F, echo=F}
@@ -54,7 +56,13 @@ Table 2.1 Heights of 100 male students at XYZ University
 ```{r table 2.1; heights of 100 male students at xyz university, echo=F}
 height <- c('60-62', '63-65', '66-68', '69-71', '72-74')
 no.students <- c(5, 18, 42, 27, 8)
-knitr::kable(tibble(height, no.students))
+table.2.1 <- tibble(height, no.students)
+if (!file.exists("../data/table_2_1.R")) {
+    save(table.2.1, file = "../data/table_2_1.R")
+}
+knitr::kable(tibble(height, no.students),
+             col.names = c("Height (in)", "Number of Students"),
+             align = 'c')
 ```
 
 # Class intervals and class limits

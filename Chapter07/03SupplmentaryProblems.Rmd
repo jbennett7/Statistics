@@ -9,9 +9,47 @@ output:
     toc_depth: '3'
 ---
 
-```{r echo=F, message=F}
-load("../../data/binom_sum.Rdata")
-load("../../data/normal_area.Rdata")
+```{r setup, echo=F, message=F}
+binom_sum <- function(size, prob, lb, ub, col  = 4, lwd = 1, ...){
+  x <- 0:size
+
+  if (missing(lb)) {
+    lb <- min(x)
+  }
+  if (missing(ub)) {
+    ub <- max(x)
+  }
+
+  plot(dbinom(x, size = size, prob = prob), type = 'h', lwd = lwd, ...)
+
+  if (lb == min(x) & ub == max(x)) {
+    color <- col
+  } else {
+    color <- rep(1, length(x))
+    color[(lb + 1):ub ] <- col
+  }
+
+  lines(dbinom(x, size = size, prob = prob), type = 'h',
+        col = color, lwd = lwd, ...)
+}
+
+normal_area <- function(mean = 0, sd = 1, lb, ub, acolor = "lightgray", ...){
+  x <- seq(mean - 3 * sd, mean + 3 * sd, length = 100)
+
+  if (missing(lb)) {
+    lb <- min(x)
+  }
+  if (missing(ub)) {
+    ub <- max(x)
+  }
+
+  x2 <- seq(lb, ub, length = 100)
+  plot(x, dnorm(x, mean, sd), type = "n", ylab = "")
+
+  y <- dnorm(x2, mean, sd)
+  polygon(c(lb, x2, ub), c(0, y, 0), col = acolor)
+  lines(x, dnorm(x, mean, sd), type = "l", ...)
+}
 ```
 
 # The Binomial Distribution

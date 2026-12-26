@@ -3,6 +3,22 @@ title: "References"
 output: pdf_document
 ---
 
+```{r}
+set.seed(1234)
+x <- rnorm(500)
+par(mfrow = c(1,2))
+hist(x, freq = FALSE, main = "Histogram and density")
+
+dx <- density(x)
+
+lines(dx, lwd = 2, col = "red")
+
+plot(dx, lwd = 2, col = "red")
+
+rug(jitter(x))
+print(x)
+```
+
 1. Larry J. Stephens, and Murray R. Spiegel. _Schaum’s outline of Statistics, sixth edition._ The McGraw-Hill Companies, Inc, 2018.
 3. Gonzalez, J. C. S. _Binomial Distribution in R._ R Coder. Retrieved June 22, 2024, from https://r-coder.com/binomial-distribution-r/
 4. Gonzalez, J. C. S. _Normal Distribution in R._ R Coder. Retrieved June 22, 2024, from https://r-coder.com/normal-distribution-r/

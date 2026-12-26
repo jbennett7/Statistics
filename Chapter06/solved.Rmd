@@ -14,8 +14,9 @@ knitr::opts_chunk$set(echo = TRUE)
 
 # Fundamental rules of probability
 
-__6.1.__ Determine the probability $p$, or an estimate of it, for each of the
-following events:
+#### 6.1
+Determine the probability $p$, or an estimate of it, for each of the following
+events:
 
 (a) An odd number appears in a single toss of a fair die.
 (b) At least one head appears in two tosses of a fair coin.
@@ -25,30 +26,32 @@ a well-shuffled ordinary deck of 52 cards.
 (e) A tail appears in the next toss of a coin if out of 100 tosses 56 were
 heads.
 
-__Solution__
+##### Solution
 
 (a) Out of six possible equally likely cases, three cases (where the die comes
-up 1, 3, or 5) are favorable to the event. Thus $p = \frac{3}{6} = \frac{1}{2}$.
+    up 1, 3, or 5) are favorable to the event. Thus $p = \frac{3}{6} = \frac{1}{2}$.
 (b) If $H$ denotes "head" and $T$ denotes "tail," the two tosses can lead to
-four cases: $HH$, $HT$, $TH$, and $TT$, all equally likely. Only the first three
-cases are favorable to the event. Thus $p = \frac{3}{4}$.
+    four cases: $HH$, $HT$, $TH$, and $TT$, all equally likely. Only the first
+    three cases are favorable to the event. Thus $p = \frac{3}{4}$.
 (c) The event can occur in six ways (ace of spades, ace of hearts, ace of clubs,
-ace of diamonds, 10 of diamonds, and 2 of spades) out of 52 equally likely
-cases. Thus $p = \frac{6}{52} = \frac{3}{26}$.
+    ace of diamonds, 10 of diamonds, and 2 of spades) out of 52 equally likely
+    cases. Thus $p = \frac{6}{52} = \frac{3}{26}$.
 (d) Each of the six faces of one die can be associated with each of the six
-faces of the other die, so that the total number of cases that can arise, all
-equally likely, is $6 \cdot 6 = 36$. These can be denoted by (1,1), (2,1),
-(3,1), \ldots, (6,6).
+    faces of the other die, so that the total number of cases that can arise,
+    all equally likely, is $6 \cdot 6 = 36$. These can be denoted by (1,1),
+    (2,1), (3,1), \ldots, (6,6). There are six ways of obtaining the sum 7,
+    denoted by $(1,6), (2,5), (3,4), (4,3), (5,2),$ and $(6,1)$. Thus $p =
+    \frac{6}{36} = \frac{1}{6}$.
 (e) Since 100 - 56 = 44 tails were obtained in 100 tosses, the _estimated_ 
-(or _empirical_) _probability_ of a tail is the relative frequency
-44/100 = 0.44.
+    (or _empirical_) _probability_ of a tail is the relative frequency 44/100 =
+    0.44.
 
 ---
 
-__6.2.__ An experiment consists of tossing a coin and a die. If $E_1$ is the
-event that "head" comes up in tossing the coin and $E_2$ is the event that
-"3 or 6" comes up in tossing the die, state in words the meaning of each of
-the following:
+#### 6.2
+An experiment consists of tossing a coin and a die. If $E_1$ is the event that
+"head" comes up in tossing the coin and $E_2$ is the event that "3 or 6" comes
+up in tossing the die, state in words the meaning of each of the following:
 
 (a) $\bar{E_1}$
 (b) $\bar{E_2}$
@@ -57,7 +60,7 @@ the following:
 (e) $\text{Pr}\{E_1|E_2\}$
 (f) $\text{Pr}\{E_1 + E_2\}$
 
-__Solution__
+##### Solution
 
 (a) Tails on the coin and anything on the die
 (b) 1, 2, 4, or 5 on the die and anything on the coin
@@ -68,46 +71,37 @@ __Solution__
 
 ---
 
-__6.3.__ A ball is drawn at random from a box containing 6 red balls, 4 white
-balls, and 5 blue balls. Determine the probability that the ball drawn is (a)
-red, (b) white, (c) blue, (d) not red, and (e) red or white.
+#### 6.3
+A ball is drawn at random from a box containing 6 red balls, 4 white balls, and
+5 blue balls. Determine the probability that the ball drawn is (a) red, (b)
+white, (c) blue, (d) not red, and (e) red or white.
 
-__Solution__
+##### Solution
 
 Let $R$, $W$, and $B$ denote the events of drawing a red ball, a white ball, and
 blue ball, respectively. Then:
 
-(a)
 $$
-\text{Pr}\{R\} = \frac{\text{ways of choosing a red ball}}
+\begin{aligned}
+&\text{(a)} \quad&
+\text{Pr}\{R\} &= \frac{\text{ways of choosing a red ball}}
                       {\text{total ways of choosing a ball}}
-  = \frac{6}{6 + 4 + 5} = \frac{6}{15} = \frac{2}{5}
-$$
-
-(b)
-$$
-\text{Pr}\{W\} = \frac{4}{6 + 4 + 5} = \frac{4}{15}
-$$
-
-(c)
-$$
-\text{Pr}\{B\} = \frac{5}{6 + 4 + 5} = \frac{5}{15} = \frac{1}{3}
-$$
-
-(d)
-$$
-\text{Pr}\{\bar{B}\} = 1 - \text{Pr}\{R\} = 1 - \frac{2}{5} = \frac{3}{5}
-\ \ \ \text{by part (a)}
-$$
-
-(e)
-$$
-\text{Pr}\{R + W\} = \frac{\text{ways of choosing a red or white ball}}
+  = \frac{6}{6 + 4 + 5} = \frac{6}{15} = \frac{2}{5}&\\\\
+&\text{(b)} \quad&
+\text{Pr}\{W\} &= \frac{4}{6 + 4 + 5} = \frac{4}{15}&\\\\
+&\text{(c)} \quad&
+\text{Pr}\{B\} &= \frac{5}{6 + 4 + 5} = \frac{5}{15} = \frac{1}{3}&\\\\
+&\text{(d)} \quad&
+\text{Pr}\{\bar{B}\} &= 1 - \text{Pr}\{R\} = 1 - \frac{2}{5} = \frac{3}{5}
+    \quad \text{by part (a)}&\\\\
+&\text{(e)} \quad&
+\text{Pr}\{R + W\} &= \frac{\text{ways of choosing a red or white ball}}
                           {\text{total ways of choosing a ball}}
-  = \frac{6 + 4}{6 + 4 + 5} = \frac{10}{15} = \frac{2}{3}
+  = \frac{6 + 4}{6 + 4 + 5} = \frac{10}{15} = \frac{2}{3}&
+\end{aligned}
 $$
 
-__Another method__
+##### Another method
 
 $$
 \text{Pr}\{R + W\} = \text{Pr}\{\bar{B}\} = 1 - \text{Pr}\{B\}
@@ -121,10 +115,11 @@ that is true for _mutually exclusive_ events $E_1$ and $E_2$.
 
 ---
 
-__6.4.__ A fair die is tossed twice. Find the probability of getting a 4, 5, or
-6 on the first toss and a 1, 2, 3 or 4 on the second toss.
+#### 6.4
+A fair die is tossed twice. Find the probability of getting a 4, 5, or 6 on the
+first toss and a 1, 2, 3 or 4 on the second toss.
 
-__Solution__
+##### Solution
 
 Let $E_1 =$ event "4, 5, or 6" on the first toss and let $E_2 =$ event "1, 2, 3,
 or 4" on the second toss. Each of the six ways 
@@ -141,11 +136,12 @@ _independent events_ $E_1$ and $E_2$.
 
 ---
 
-__6.5.__ Two cards are drawn from a well-shuffled ordinary deck of 52 cards.
-Find the probability that they are both aces if the first card is (a) replaced
-and (b) not replaced.
+#### 6.5
+Two cards are drawn from a well-shuffled ordinary deck of 52 cards.  Find the
+probability that they are both aces if the first card is (a) replaced and (b)
+not replaced.
 
-__Solution__
+##### Solution
 
 Let $E_1 =$ event "ace" on the first draw, and $E_2 =$ event "ace" on the second
 draw.
@@ -169,11 +165,12 @@ events.
 
 ---
 
-__6.6.__ Three balls are drawn successively from the box of Problem 6.3. Find
-the probability that they are drwan in the order red, white, and blue if each
-ball is (a) replaced and (b) not replaced.
+#### 6.6
+Three balls are drawn successively from the box of Problem 6.3. Find the
+probability that they are drwan in the order red, white, and blue if each ball
+is (a) replaced and (b) not replaced.
 
-__Solution__
+##### Solution
 
 Let $R =$ event "red" on the first draw, $W =$ event "white" on the second draw,
 and $B =$ event "blue" on the third draw. We require Pr{$RWB$}.
@@ -203,16 +200,16 @@ white and red ball have already been chosen.
 
 ---
 
-__6.7.__ Find the probabilty of a 4 turning up at least once in two tosses of a
-fair die.
+#### 6.7
+Find the probabilty of a 4 turning up at least once in two tosses of a fair die.
 
-__Solution__
+##### Solution
 
 Let $E_1$ = event "4" on the first toss, $E_2$ = event "4" on the second toss,
 and $E_1 + E_2$ = event "4" on the first toss or "4" on the second toss or both
 = event that at least one 4 turns up. We require Pr{$E_1 + E_2$}.
 
-__First method__
+##### First method
 
 The total number or equally likely ways in which both dice can fall is
 $6 \cdot 6 = 36$. Also,
@@ -226,7 +223,7 @@ $$
 Thus the number of ways in which at least one of the events $E_1$ or $E_2$
 occurs is $5 + 5 + 1 = 11$, and thus Pr{$E_1 + E_2$} = $\frac{11}{36}$.
 
-__Second method__
+##### Second method
 
 Since $E_1$ and $E_2$ are not mutually exclusive, Pr{$E_1 + E_2$} = Pr{$E_1$}
 + Pr{$E_2$} - Pr{$E_1 E_2$}. Also, since $E_1$ and $E_2$ are independent,
@@ -235,7 +232,7 @@ Pr{$E_1 E_2$} = Pr{$E_1$} Pr{$E_2$}. Thus Pr{$E_1 + E_2$} = Pr{$E_1$}
 $\frac{1}{6} + \frac{1}{6} = \left(\frac{1}{6}\right) \left(\frac{1}{6}\right)$
 $= \frac{11}{36}$.
 
-__Third method__
+##### Third method
 
 $$
 \text{Pr\{at least one 4 comes up\}} + \text{Pr\{no 4 comes up\}} = 1
@@ -254,12 +251,12 @@ $$
 
 ---
 
-__6.8.__ One bag contains 4 white balls and 2 black balls; another contains 3
-white balls and 5 black balls. If one ball is drawn from each bag, find the
-probability that (a) both are white, (b) both are black, and (c) one is white
-and one is black.
+#### 6.8
+One bag contains 4 white balls and 2 black balls; another contains 3 white balls
+and 5 black balls. If one ball is drawn from each bag, find the probability that
+(a) both are white, (b) both are black, and (c) one is white and one is black.
 
-__Solution__
+##### Solution
 
 Let $W_1 =$ event "white" ball from the first bag, and let $W_2 =$ event "white"
 ball from the second bag.
@@ -293,7 +290,7 @@ $$
 \end{aligned}
 $$
 
-__Another method__
+##### Another method
 
 The required probability is
 $1 - \text{Pr} \{ W_1 W_2 \} - \text{Pr} \{ \bar{W_1} \bar{W_2} \} =$
@@ -301,12 +298,13 @@ $1 - \frac{1}{4} - \frac{5}{24} = \frac{13}{24}$.
 
 ---
 
-__6.9.__ $A$ and $B$ play 12 games of chess, of which 6 are won by $A$, 4 are
-won by $B$, and 2 end in a draw. They agree to play a match consisting of 3
-games. Find the probability that (a) $A$ wins all 3 games, (b) 2 games end in a
-draw, (c) $A$ and $B$ win alternately, and (d) $B$ wins at least 1 game.
+#### 6.9
+$A$ and $B$ play 12 games of chess, of which 6 are won by $A$, 4 are won by $B$,
+and 2 end in a draw. They agree to play a match consisting of 3 games. Find the
+probability that (a) $A$ wins all 3 games, (b) 2 games end in a draw, (c) $A$
+and $B$ win alternately, and (d) $B$ wins at least 1 game.
 
-__Solution__
+##### Solution
 
 Let $A_1$, $A_2$, and $A_3$ denote the events "A wins" in the first, second, and
 third games, respectively; let $B_1$, $B_2$, and $B_3$ denote the events "B
@@ -372,10 +370,11 @@ $$
 
 # Probability distributions
 
-__6.10__ Find the probability of boys and girls in families with three children,
-assuming equal probabilities of boys and girls.
+#### 6.10
+Find the probability of boys and girls in families with three children, assuming
+equal probabilities of boys and girls.
 
-__Solution__
+##### Solution
 
 Let $B =$ event "boy in the famil," and let $G =$ event "girl in the family."
 Thus according to the assumption of equal probabilities, Pr{$B$} = Pr{$G$} = 
@@ -427,9 +426,10 @@ knitr::kable(table_6.2,
 
 ---
 
-__6.11__ Graph the distribution of Problem 6.10
+#### 6.11
+Graph the distribution of Problem 6.10
 
-__Solution__
+##### Solution
 
 The graph can be represented either as in Fig. 6-7 or Fig. 6-8. Note that the
 sum of the areas of the rectangles in Fig. 6-8 is 1; in this figure, called a
@@ -452,8 +452,9 @@ ggplot(df, aes(x=Boys, y=Percent)) + geom_col()
 
 ---
 
-__6.12__ A continuous random variable $X$, having values only between 0 and 5,
-has a density function given by
+#### 6.12
+A continuous random variable $X$, having values only between 0 and 5, has a
+density function given by
 
 $$
 p(X) = \begin{cases}
@@ -476,7 +477,7 @@ ggplot(df, aes(x=x, y=y, group=1)) + geom_line()
 
 (b) Find and graph Pr{2.5 < X < 4.0}.
 
-__Solution__
+##### Solution
 
 (a) The function $p(X)$ is always $\ge 0$ and the total area under graph of
 $p(X)$ is $5 \times 0.2 = 1$ since it is rectangular in shape and has width 0.2
@@ -499,20 +500,21 @@ ggplot(df, aes(x=x, y=y, group=1)) +
 
 # Mathematical expectation
 
-__6.13__ If a man purchases a raffle ticket, he can win a first prize of
-\$5000 or a second prize of \$2000 with probabilities 0.001 and 0.003. What
-should be a fair price to pay for the ticket?
+#### 6.13
+If a man purchases a raffle ticket, he can win a first prize of \$5000 or a
+second prize of \$2000 with probabilities 0.001 and 0.003. What should be a fair
+price to pay for the ticket?
 
-__Solution__
+##### Solution
 
 His expectation is $(\$5000)(0.001) + (\$2000)(0.003) = \$5 + \$6 = \$11$,
 which is a fair price to pay.
 
 ---
 
-__6.14__ In a given business venture a lady can make a profit of \$300 with 
-probability 0.6 or take a loss of \$100 with probability 0.4. Determine her
-expectation.
+#### 6.14
+In a given business venture a lady can make a profit of \$300 with probability
+0.6 or take a loss of \$100 with probability 0.4. Determine her expectation.
 
 __Solution__
 
@@ -520,8 +522,9 @@ Her expectation is $(\$300)(0.6) + (\$100)(0.4) = \$180 - \$40 = \$140$.
 
 ---
 
-__6.15__ Find (a) $E(X)$, (b) $E(X^2)$, and (c) $E[(X - \bar{X})^2]$ for the
-probability distribution shown in Table 6.3. (d) Give the `R` solution.
+#### 6.15
+Find (a) $E(X)$, (b) $E(X^2)$, and (c) $E[(X - \bar{X})^2]$ for the probability
+distribution shown in Table 6.3. (d) Give the `R` solution.
 
 ```{r}
 X <- c(8, 12, 16, 20, 24)
@@ -549,10 +552,10 @@ cat("E[(X - X.bar)^2]:", sum(output[,5]), "\n")
 
 ---
 
-__6.16__ A bag contains 2 white balls and 3 black balls. Each of four persons,
-A, B, C, and D, in the order named, draws one ball and does not replace it. The
-first to draw a white ball receives \$10. Determine the expectations of A, B, C,
-and D.
+#### 6.16
+A bag contains 2 white balls and 3 black balls. Each of four persons, A, B, C,
+and D, in the order named, draws one ball and does not replace it. The first to
+draw a white ball receives \$10. Determine the expectations of A, B, C, and D.
 
 __Solution__
 

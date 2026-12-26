@@ -3,18 +3,20 @@ title: "Elementary Probability Theory"
 subtitle: "Text"
 author: "Joseph Bennett"
 date: "`r Sys.Date()`"
-#header-includes:
-#  - \usepackage{epsdice}
-#  - \usepackage{pst-poker}
 output:
   pdf_document:
-    keep_tex: yes
     toc: true
     latex_engine: xelatex
-    extra_dependencies:
-      epsdice: null
-      pst-poker: null
+    includes:
+      in_headers:
+        ../preamble.tex
 ---
+
+```{r setup, echo=F, message=F}
+require(dplyr)
+require(ggplot2)
+require(patchwork)
+```
 
 # Definitions of probability
 
@@ -23,7 +25,6 @@ output:
 Suppose that an event $E$ can happen in $h$ ways out of a total of $n$ possible
 equally likely ways. Then the probability of occurrence of the event (called its
 _success_) is denoted by
-
 
 $$
 p = \text{Pr}\{E\} = \frac{h}{n}
@@ -40,15 +41,15 @@ $$
 Thus $p + q = 1$, or $\text{Pr}\{E\} + \text{Pr}\{\text{not } E\} = 1$.
 The event "not $E$" is sometimes denoted by $\bar{E}, \tilde{E},$ or $\sim E$.
 
-__Example 1.__
+#### Example 1.
 When a die is tossed, there are 6 equally possible ways in which the die can
 fall:
 
-$$
+\[
 \scalebox{4}{
 \epsdice{1} \epsdice{2} \epsdice{3} \epsdice{4} \epsdice{5} \epsdice{6}
 }
-$$
+\]
 
 The event $E$, that a 3 or 4 turns up, is:
 
@@ -83,7 +84,7 @@ be the _relative frequency_ of occurrence of the event when the number of
 observations is very large. The probability itself is the _limit_ of the
 relative frequency as the number of observations increases indefinitely.
 
-__Example 2.__
+#### Example 2.
 If 1000 tosses of a coin results in 529 heads, the relative frequency of heads
 is $529/100 = 0.529$. If another 1000 tosses results in 493 heads, the relative
 frequency in the total of 2000 tosses is $(529 + 493)/2000 = 0.511$. According
@@ -99,7 +100,7 @@ exist. For this reason, modern probability theory has been developed
 _axiomatically_; that is, the theory leaves the concept of probability
 undefined, much the same as _point_ and _line_ are undefined in geometry.
 
-# Conditional probability: Independent and dependent events
+# Conditional probability; Independent and dependent events
 
 If $E_1$ and $E_2$ are two events, the probability that $E_2$ occurs given that
 $E_1$ has occurred is denoted by $\text{Pr}\{E_2|E_1\}$, or
@@ -147,7 +148,7 @@ having respective probabilities $p_1$, $p_2$, $p_3$, $\ldots$, $p_n$, then the
 probability of occurrence of $E_1$ and $E_2$ and $E_3$ and $\cdots E_n$ is
 $p_1 p_2 p_3 \cdots p_n$.
 
-__Example 3.__
+#### Example 3.
 Let $E_1$ and $E_2$ be the events "heads on fifth toss" and "heads on sixth
 toss" of a coin, respectively. Then $E_1$ and $E_2$ are independent events, and
 thus the probability of heads on both the fifth and sixth tosses is (assuming
@@ -158,12 +159,12 @@ $$
   = \left(\frac{1}{2}\right) \left( \frac{1}{2} \right) = \frac{1}{4}
 $$
 
-__Example 4.__
+#### Example 4.
 If the probability that $A$ will be alive in 20 years is 0.7 and the probability
 that $B$ will be alive in 20 years is 0.5, then the probability that they will
 both be alive in 20 years is $(0.7)(0.5) = 0.35$.
 
-__Example 5.__
+#### Example 5.
 Suppose that a box contains 3 white balls and 2 black balls. Let $E_1$ be the
 event "first ball drawn is black" and $E_2$ the event "second ball drawn is
 black," where the balls are not replaced after being drawn. Here $E_1$ and
@@ -208,7 +209,7 @@ $\cdots E_n$ is $p_1 + p_2 + \cdots + p_n$.
 
 Result (5) can also be generalized to three or more mutually exclusive events.
 
-__Example 6.__
+#### Example 6.
 If $E_1$ is the event "drawing an ace from a deck of cards" and $E_2$ is the
 event "drawing a king," then $\text{Pr}\{E_1\} = \frac{4}{52} = \frac{1}{13}$
 and $\text{Pr}\{E_2\} = \frac{4}{52} = \frac{1}{13}$. The probability of drawing
@@ -222,14 +223,26 @@ $$
 since both an ace and a king cannot be drawn in a single draw and are thus
 mutually exclusive events (Fig. 6-1).
 
-<<Fig. 6-1>>
-<<Caption: __Fig. 6-1__ $E_1$ is the event "drawing an ace" and $E_2$ is the
-event "drawing a king.">>
+\begin{table}[h]
+  \centering
+  \psset{inline=symbol}
+  \begin{tabular}{>{\columncolor{gray!25}}cccccccccccc>{\columncolor{gray!25}}c}
+  \Ac & \twoc  & \trec  & \fourc & \fivec & \sixc  & \sevc  & \eigc  & \ninec & \tenc
+   & \Jc & \Qc & \Kc \\
+  \Ad & \twod  & \tred  & \fourd & \fived & \sixd  & \sevd  & \eigd  & \nined & \tend
+   & \Jd & \Qd & \Kd \\
+  \Ah & \twoh  & \treh  & \fourh & \fiveh & \sixh  & \sevh  & \eigh  & \nineh & \tenh
+   & \Jh & \Qh & \Kh \\
+  \As & \twos  & \tres  & \fours & \fives & \sixs  & \sevs  & \eigs  & \nines & \tens
+   & \Js & \Qs & \Ks \\
+  \end{tabular}
+  \caption*{\textbf{Fig.\ 6-1} $E_1$ is the event ``drawing an ace'' and $E_2$ is the event ``drawing a king.''}
+\end{table}
 
 Note that $E_1$ and $E_2$ have no outcomes in common. They are mutually
 exclusive.
 
-__Example 7.__
+#### Example 7.
 If $E_1$ is the event "drawing an ace" from a deck of cards and $E_2$ is the
 event "drawing a spade," then $E_1$ and $E_2$ are not mutually exclusive since
 the ace of spades can be drawn (Fig. 6-2). Thus the probability of drawing
@@ -241,9 +254,25 @@ $$
   = \frac{16}{52} = \frac{4}{13}
 $$
 
-<<Fig. 6-2>>
-<<Caption: __Fig. 6-2__ $E_1$ is the event "drawing an ace" and $E_2$ is the
-event "drawing a spade.">>
+\begin{table}[h]
+  \centering
+  \psset{inline=symbol}
+  \begin{tabular}{ccccccccccccc}
+   \cellcolor{gray!25}\Ac & \twoc  & \trec  & \fourc & \fivec & \sixc  & \sevc  &
+    \eigc  & \ninec & \tenc & \Jc & \Qc & \Kc \\
+   \cellcolor{gray!25}\Ad & \twod  & \tred  & \fourd & \fived & \sixd  & \sevd  &
+    \eigd  & \nined & \tend & \Jd & \Qd & \Kd \\
+   \cellcolor{gray!25}\Ah & \twoh  & \treh  & \fourh & \fiveh & \sixh  & \sevh  &
+    \eigh  & \nineh & \tenh & \Jh & \Qh & \Kh \\
+   \As & \cellcolor{gray!25}\twos  & \cellcolor{gray!25}\tres  &
+    \cellcolor{gray!25}\fours & \cellcolor{gray!25}\fives &
+    \cellcolor{gray!25}\sixs  & \cellcolor{gray!25}\sevs  &
+    \cellcolor{gray!25}\eigs  & \cellcolor{gray!25}\nines &
+    \cellcolor{gray!25}\tens & \cellcolor{gray!25}\Js & \cellcolor{gray!25}\Qs &
+    \cellcolor{gray!25}\Ks \\
+  \end{tabular}
+  \caption*{\textbf{Fig.\ 6-2} $E_1$ is the event ``drawing an ace'' and $E_2$ is the event ``drawing a spade.''}
+\end{table}
 
 Note that the event "$E_1$ and $E_2$" consisting of those outcomes in both
 events is the ace of spades.
@@ -262,10 +291,11 @@ certain values with given probabilities, it is often called a
 _discrete random variable_. A random variable is also known as a _chance variable_
 or _stochastic variable_.
 
-__Example 8.__ Let a pair of fair dice be tossed and let $X$ denote the sum of
-the points obtained. Then the probability distribution is as shown in Table 6.1.
-For example, the probability of getting sum 5 is $\frac{4}{36} = \frac{1}{9}$;
-thus in 900 tosses of the dice we would expect 100 tosses to give the sum 5.
+#### Example 8.
+Let a pair of fair dice be tossed and let $X$ denote the sum of the points
+obtained. Then the probability distribution is as shown in Table 6.1.  For
+example, the probability of getting sum 5 is $\frac{4}{36} = \frac{1}{9}$; thus
+in 900 tosses of the dice we would expect 100 tosses to give the sum 5.
 
 Note that this is analogous to a relative-frequency distribution with
 probabilities replacing the relative frequencies. Thus we can think of
@@ -274,14 +304,6 @@ relative-frequency distributions when the number of observations made is very
 large. For this reason, we can think of probability distributions as being
 distributions of _populations_, whereas relative-frequency distributions are
 distributions of _samples_ drawn from this population.
-
-The probability distribution can be represented graphically by plotting $p(X)$
-against $X$, just as for relative-frequency distributions (see Problem 6.11).
-
-By cumulating probabilities, we obtain _cumulative probability distributions_,
-which are analogous to cumulative relative-frequency distributions. The
-function associated with this distribution is sometimes called a
-_distribution function_.
 
 ```{r, echo=F}
 X <- 2:12
@@ -292,6 +314,14 @@ table_6.1 <- matrix( c(X,p.X), nrow=2, byrow=TRUE)
 rownames(table_6.1) <- c("X", "p(X)")
 knitr::kable(table_6.1, caption = "probability distribution of a pair of dice")
 ```
+
+The probability distribution can be represented graphically by plotting $p(X)$
+against $X$, just as for relative-frequency distributions (see Problem 6.11).
+
+By cumulating probabilities, we obtain _cumulative probability distributions_,
+which are analogous to cumulative relative-frequency distributions. The
+function associated with this distribution is sometimes called a
+_distribution function_.
 
 ## Continuous
 
@@ -319,9 +349,10 @@ the associated distribution functions.
 If $p$ is the probability that a person will receive a sum of money $S$, the
 _mathematical expectation_ (or simply the _expectation_) is defined as $pS$.
 
-__Example 9.__ Find $E(X)$ for the distribution of the sum of the dice given in
-Table 6.1. The distribution is given below. The distribution is given by `p(X)`,
-the mathematical expectation is given below the table.
+#### Example 9.
+Find $E(X)$ for the distribution of the sum of the dice given in Table 6.1. The
+distribution is given below. The distribution is given by `p(X)`, the
+mathematical expectation is given below the table.
 
 ```{r}
 table_6.1 <- matrix(data=c(2:12,1:6/36,5:1/36), nrow=2, byrow=T)
@@ -379,8 +410,8 @@ If an event can happen in any one of $n_1$ ways, and if when this has occurred
 another event can happen in any one of $n_2$ ways, then the number of ways in
 which both events can happen in the specified order is $n_1 n_2$.
 
-__Example 10.__ The following is the function of the _factorial_ for the numbers
-0 through 5
+#### Example 10.
+The following is the function of the _factorial_ for the numbers 0 through 5
 
 ```{r echo=F, message=F, fig.cap="Chart for n!"}
 require(ggplot2)
@@ -389,8 +420,9 @@ factorial.x <- factorial(x)
 ggplot(data.frame(x,factorial.x), aes(x=x, y=factorial.x)) + geom_point()
 ```
 
-__Example 11.__ The number of permutations of the letters a, b, and c taken two
-at a time is $_{3}P_{2} = 3 \cdot 2 = 6$. These are ab, ba, ac, ca, bc, and cb.
+#### Example 11.
+The number of permutations of the letters a, b, and c taken two at a time is
+$_{3}P_{2} = 3 \cdot 2 = 6$. These are ab, ba, ac, ca, bc, and cb.
 
 The number of permutations of $n$ objects consisting of groups of which $n_1$
 are alike, $n_2$ are alike, $\cdots$ is
@@ -399,8 +431,8 @@ are alike, $n_2$ are alike, $\cdots$ is
 \frac{n!}{n_1! n_2! \cdots}\ \ \ \ \text{where } n = n_1 + n_2 + \cdots
 \end{equation}
 
-__Example 12.__ The number of permutations of letters in the word _statistics_
-is
+#### Example 12.
+The number of permutations of letters in the word _statistics_ is
 
 $$
 \frac{10!}{3! 3! 1! 2! 1!} = 50, 400
@@ -408,7 +440,7 @@ $$
 
 since there are 3 _s_'s, 3 _t_'s, 1 _a_, 2 _i_'s, and 1 _c_.
 
-__Combinations__
+# Combinations
 
 A combination of $n$ different objects taken $r$ at a time is a selection of $r$
 out of the $n$ objects, with no attention given to the order of arrangement. The
@@ -419,8 +451,8 @@ symbol $\binom{n}{r}$ and is given by
 \binom{n}{r} = \frac{n (n - 1) \cdots (n - r + 1)}{r!} = \frac{n!}{r! (n-r)!}
 \end{equation}
 
-__Example 13.__ The number of combinations of the letters a, b, and c taken
-two at a time is
+#### Example 13.
+The number of combinations of the letters a, b, and c taken two at a time is
 
 $$
 \binom{3}{2} = \frac{3 \cdot 2}{2!} = 3
@@ -435,12 +467,92 @@ use is made of an approximate formula developed by James Stirling:
 n! \approx \sqrt{2 \pi n} n^n e^{-n}
 \end{equation}
 
+where $e = 2.71828\cdots$ is the natural base of logarithms (see Problem 6.31).
 
+# Relation of probability to point set theory
 
+As shown in Fig. 6-5, a _Venn diagram_ represents all possible outcomes of an
+_experiment_ as a rectangle, called the _sample space_, $S$. Events are
+represented as four-sided figures or circles inside the sample space. If $S$
+contains only a finite number of points, then with each point we can associate a
+nonnegative number, called _probability_, such that the sum of all numbers
+corresponding to all points in $S$ add to 1. An event is a set (or collection)
+of points in $S$, such as indicated by $E_1$ and $E_2$ in Fig. 6-5.
 
+# Euler or Venn diagrams and probability
 
+The event $E_1 + E_2$ is the set of points that are _either in_ $E_1$ _or_ $E_2$
+_or both_, while the event $E_1E_2$ is the set of points _common to both_ $E_1$
+_and_ $E_2$. Thus the probability of an event such as $E_1$ is the sum of the
+probabilities associated with all points contained in the set $E_1$. Similarly,
+the probability of $E_1 + E_2$, denoted by $\text{Pr}\{E_1 + E_2\}$, is the sum
+of the probabilities associated with all points contained in the set $E_1 +
+E_2$. If $E_1$ and $E_2$ have no points in common (i.e., the events are mutually
+exclusive), then $\text{Pr}\{E_1 + E_2\} = \text{Pr}\{E_1\} + \text{Pr}\{E_2\}$.
+If they have points in common, then $\text{Pr}\{E_1 + E_2\} = \text{Pr}\{E_1\} +
+\text{Pr}\{E_2\} - \text{Pr}\{E_1 E_2\}$.
 
+The set $E_1 + E_2$ is sometimes denoted by $E_1 \cup E_2$ and is called the
+_union_ of the two sets. The set $E_1 E_2$ is sometimes denoted by $E_1 \cap
+E_2$ and is called the _intersection_ of the two sets. Extensions to more than
+two sets can be made; thus instead of $E_1 + E_2 + E_3$ and $E_1 E_2 E_3$, we
+could use the notations $E_1 \cup E_2 \cup E_3$ and $E_1 \cap E_2 \cap E_3$,
+respectively.
 
+The symbol $\phi$ (the Greek letter _phi_) is sometimes used to denote a set
+with no points in it, called the _null set_. The probability associated with an
+event corresponding to this set is zero (i.e., $\text{Pr}\{\phi\} = 0$). If
+$E_1$ and $E_2$ have no points in common, we can write $E_1 E_2 = \phi$, which
+means that the corresponding events are mutually exclusive, whereby
+$\text{Pr}\{E_1 E_2\} = 0$.
 
+With this modern approach, a random variable is a function defined at each point
+of the sample space. For example, in Problem 6.37 the random variable is the sum
+of the coordinates of each point.
 
+In the case where $S$ has an infinite number of points, the above ideas can be
+extended by using concepts of calculus.
 
+#### Example 14.
+An e xperiment consists of rolling a pair of dice. Event $E_1$ is the event that
+a 7 occurs, i.e., the sum on the dice is 7. Event $E_2$ is the event that an odd
+number occurs on die 1. Sample space $S$, events $E_1$ and $E_2$ are shown. Find
+$\text{Pr}\{E_1\}$, $\text{Pr}\{E_2\}$, $\text{Pr}\{E_1 \cap E_2\}$ and
+$\text{Pr}\{E_1 \cup E_2\}$. $E_1$ and $E_2$, and $S$ are shown in separate
+panels.
+
+$$
+\begin{aligned}
+& P(E_1) = 6/36 = 1/6 \quad P(E_2) = 18/36 = 1/2 \quad P(E_1 \cap E_2) = 3/36 =
+1/12\\
+& P(E_1 \cup E_2) = 6/36 + 18/36 - 3/36 = 21/36.
+\end{aligned}
+$$
+
+```{r Fig. 6-6, fig.height=5, fig.width=5, echo=F}
+theme_update(plot.title = element_text(hjust = 0.5, size = 8))
+# sample space S (location top left)
+p1 <- expand.grid(x = 1:6, y = 1:6) |>
+    ggplot(aes(x,y)) +
+    geom_point() +
+    scale_x_continuous(breaks = scales::breaks_width(1)) +
+    scale_y_continuous(breaks = scales::breaks_width(1)) +
+    labs(x = NULL, y = NULL, title = latex2exp::TeX("sample space $S$"))
+
+# Event $E_2$ (location top right)
+p2 <- expand.grid(x = c(1,3,5), y = 1:6) |>
+    ggplot(aes(x,y)) +
+    geom_point() +
+    scale_x_continuous(breaks = scales::breaks_width(1), limits = c(1, 6)) +
+    scale_y_continuous(breaks = scales::breaks_width(1)) +
+    labs(x = NULL, y = NULL, title = latex2exp::TeX("Event $E_2$"))
+
+# Event $E_1$ (location bottom left)
+p3 <- ggplot(data.frame(x = 1:6, y = 6:1), aes(x,y)) +
+    geom_point() +
+    scale_x_continuous(breaks = scales::breaks_width(1)) +
+    scale_y_continuous(breaks = scales::breaks_width(1)) +
+    labs(x = NULL, y = NULL, title = latex2exp::TeX("Event $E_1$"))
+
+(p1 + p2) / (p3 + plot_spacer())
+```
